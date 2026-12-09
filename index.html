@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>먼저 찾아가는 복지 — 복지사각지대 발굴 업무 포트폴리오</title>
+<style>
+:root{
+  --paper:#f4f1ea; --ink:#14171f; --muted:#6b6f78; --line:#dcd6ca;
+  --deep:#0f2a3f; --accent:#c2562e; --accent-soft:#f0ddd3; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--paper);color:var(--ink);font-size:18px;line-height:1.75;
+  word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em;
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+
+/* 섹션 머리 */
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.idx{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.head .rule{flex:1;height:1px;background:var(--line)}
+.kick{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.12em}
+h2{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-0.035em;margin-bottom:36px}
+h3{font-size:20px;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px}
+p.lead{font-size:19px;color:var(--muted);margin-top:-18px;margin-bottom:36px}
+
+/* 1. 첫 화면 */
+#hero{
+  position:relative;overflow:hidden;color:#fff;padding:96px 0 80px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(194,86,46,.35) 0%, rgba(194,86,46,0) 55%),
+    radial-gradient(90% 70% at 0% 100%, rgba(80,140,190,.25) 0%, rgba(80,140,190,0) 60%),
+    var(--deep);
+}
+#hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;
+  background-image:radial-gradient(#fff 1px,transparent 1px);background-size:18px 18px;
+}
+#hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#e9c7b8;margin-bottom:28px}
+.eyebrow::before{content:"";width:26px;height:1px;background:#e9c7b8}
+#hero h1{font-size:42px;line-height:1.22;font-weight:800;letter-spacing:-0.045em;margin-bottom:24px}
+#hero h1 em{font-style:normal;color:#f3a483}
+#hero .desc{font-size:19px;color:rgba(255,255,255,.78);max-width:30em}
+.meta{margin-top:40px;border-top:1px solid rgba(255,255,255,.18)}
+.meta div{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:16px}
+.meta dt{flex:0 0 76px;color:rgba(255,255,255,.55);font-weight:700}
+.meta dd{color:#fff}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin-top:40px;
+  background:#fff;color:var(--deep);font-size:19px;font-weight:800;
+  padding:19px 24px;border-radius:999px;text-decoration:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn span{display:inline-block;transition:transform .2s ease}
+.btn:hover span{transform:translateY(3px)}
+
+/* 2. 강점 */
+.strength{display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding:26px 0;border-top:1px solid var(--line)}
+.strength:last-child{border-bottom:1px solid var(--line)}
+.strength .n{font-size:44px;line-height:1;font-weight:800;color:transparent;-webkit-text-stroke:1.2px var(--accent);letter-spacing:-0.04em}
+.strength p{color:var(--muted);font-size:17px}
+
+/* 3. 산출물 */
+.out{background:var(--white);border-radius:20px;padding:28px 26px;margin-bottom:14px;box-shadow:0 1px 0 var(--line),0 12px 32px -18px rgba(20,23,31,.25)}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.out p{color:var(--muted);font-size:17px}
+.out a{display:inline-block;margin-top:14px;color:var(--deep);font-weight:800;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+
+/* 4. 사례 */
+#case{background:var(--deep);color:#fff}
+#case .head .rule{background:rgba(255,255,255,.18)}
+#case .kick{color:rgba(255,255,255,.55)}
+#case h2{color:#fff}
+#case p.lead{color:rgba(255,255,255,.7)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:44px}
+.stat{padding:24px 6px;text-align:center}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.18)}
+.stat b{display:block;font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;color:#f3a483;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:rgba(255,255,255,.65)}
+.timeline{list-style:none;position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:rgba(255,255,255,.25)}
+.timeline li{position:relative;padding-bottom:26px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-30px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--deep);border:2px solid #f3a483}
+.timeline b{display:block;font-size:13px;letter-spacing:.12em;color:#f3a483;margin-bottom:2px}
+.timeline p{color:rgba(255,255,255,.85);font-size:17px}
+
+/* 5. 태도 */
+.att{padding:22px 0;border-top:1px solid var(--line)}
+.att p{color:var(--muted);font-size:17px}
+blockquote{position:relative;margin-top:56px;padding:40px 0 0;font-size:25px;line-height:1.55;font-weight:800;letter-spacing:-0.035em}
+blockquote::before{content:"“";position:absolute;top:-30px;left:-4px;font-size:110px;line-height:1;color:var(--accent);font-family:Georgia,serif}
+
+/* 6. 연락처 */
+#contact{padding-bottom:64px}
+.row{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);font-size:17px}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row span:first-child{font-weight:700}
+.row span:last-child{color:var(--muted)}
+footer{padding:0 0 56px;font-size:13px;color:var(--muted);line-height:1.7}
+
+/* 등장 효과 */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(min-width:760px){
+  #hero{padding:140px 0 110px}
+  #hero h1{font-size:56px}
+  h2{font-size:36px}
+}
+
+/* 편집 도구 (저장 파일에서는 빠짐) */
+#edit-tools{position:fixed;top:12px;right:12px;z-index:50;display:flex;gap:8px}
+#edit-tools button{font:inherit;font-size:14px;font-weight:800;border:0;border-radius:999px;padding:10px 14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#edit-toggle{background:#fff;color:var(--deep)}
+#edit-toggle.on{background:#f5c542;color:#14171f}
+#edit-save{background:#14171f;color:#fff}
+body.editing [contenteditable="true"]{outline:2px dashed #f5c542;outline-offset:3px;border-radius:4px;cursor:text}
+body.editing [contenteditable="true"]:focus{outline-style:solid;background:rgba(245,197,66,.12)}
+</style>
+</head>
+<body class="">
+
+
+
+
+<!-- 1. 첫 화면 -->
+<section id="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI와 함께 일하는 행정 포트폴리오</div>
+    <h1>먼저 찾아가는 복지<br><em>AI가 찾고,<br>사람이 돕는다</em></h1>
+    <p class="desc">신청할 힘이 없는 사람을 데이터로 먼저 찾되, 판단은 끝까지 사람이 한다. 이 원칙으로 일하겠습니다.</p>
+    <dl class="meta">
+      <div><dt>기관·직무</dt><dd>한국사회보장정보원<br>복지사각지대 발굴 업무</dd></div>
+      <div><dt>필요 역량</dt><dd>위기 신호 읽기 · AI 결과 검증 · 현장과 협업</dd></div>
+    </dl>
+    <a class="btn" href="#outputs">산출물 3개 보기 <span>↓</span></a>
+  </div>
+</section>
+
+<!-- 2. 강점 3가지 -->
+<section id="strengths">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">01</span><span class="kick">강점</span><span class="rule"></span></div>
+    <h2 class="rv">이 직무에 필요한<br>세 가지 힘</h2>
+    <div class="strength rv"><div class="n">1</div><div><h3>위기 신호 읽기</h3><p>단전·단수·체납에서 빚으로 옮겨 가는 위기의 모습을 공공자료로 정리했습니다. 위기정보가 47종에서 50종으로 늘어난 이유를 설명할 수 있습니다.</p></div></div>
+    <div class="strength rv"><div class="n">2</div><div><h3>AI 결과 검증</h3><p>AI의 답을 그대로 쓰지 않습니다. 숫자는 보건복지부 고시와 복지로로, 사실은 정부 발표 원문으로 다시 확인합니다.</p></div></div>
+    <div class="strength rv"><div class="n">3</div><div><h3>현장과 협업</h3><p>발굴은 정보원이, 확인과 지원은 읍면동이 합니다. 현장 담당자가 바로 쓸 수 있는 도구를 먼저 생각합니다.</p></div></div>
+  </div>
+</section>
+
+<!-- 3. 산출물 -->
+<section id="outputs" style="padding-top:24px">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">02</span><span class="kick">산출물</span><span class="rule"></span></div>
+    <h2 class="rv">직접 만든<br>세 가지 결과물</h2>
+    <div class="out rv"><span class="tag">NOTE</span><h3>현안 정리 노트 14개</h3><p>발굴시스템의 구조, AI 활용 성과, 데이터·개인정보 위험을 노트끼리 연결하고 출처를 달아 정리했습니다.</p></div>
+    <div class="out rv"><span class="tag">AGENT</span><h3>상담 보조 에이전트 「복지길잡이」</h3><p>읍면동 담당자에게 검토할 제도 후보와 근거, 확인 질문을 정리해 줍니다. 자격을 단정하지 않고, 개인정보를 묻지 않으며, 근거 없는 금액을 쓰지 않습니다.</p></div>
+    <div class="out rv"><span class="tag">SLIDES</span><h3>웹슬라이드 「먼저 찾아가는 복지」</h3><p>신청주의의 한계에서 AI 발굴시스템, 그 위험과 미래까지 11장으로 정리했습니다.</p><a href="slides.html">웹슬라이드 열기 →</a></div>
+  </div>
+</section>
+
+<!-- 4. 사례 -->
+<section id="case">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">03</span><span class="kick">사례</span><span class="rule"></span></div>
+    <h2 class="rv">"괜찮다"는 대답 뒤의<br>위기 찾기</h2>
+    <p class="lead rv">의료비가 크게 늘었는데 AI 초기상담 전화에는 "괜찮다"고만 답한 80대 독거 어르신(가상 사례)을 에이전트로 검토했습니다.</p>
+    <div class="stats rv">
+      <div class="stat"><b>6</b><span>위기 유형 점검</span></div>
+      <div class="stat"><b>6</b><span>제도 후보 검토</span></div>
+      <div class="stat"><b>16</b><span>현장 확인 질문</span></div>
+    </div>
+    <ol class="timeline rv">
+      <li><b>문제</b><p>AI 상담은 말로 위기를 설명하지 못하는 사람을 '문제없음'으로 분류할 수 있다.</p></li>
+      <li><b>검토</b><p>의료비 급증이라는 신호와 "괜찮다"는 대답이 어긋난다는 점을 짚었다.</p></li>
+      <li><b>결론</b><p>제도 안내보다 담당 공무원의 직접 방문을 먼저 권했다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. 일하는 태도 -->
+<section id="attitude">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">04</span><span class="kick">일하는 태도</span><span class="rule"></span></div>
+    <h2 class="rv">AI 시대의 복지행정을<br>이렇게 봅니다</h2>
+    <div class="att rv"><h3>판단은 사람이, 근거는 기록으로</h3><p>AI가 왜 그 가구를 골랐는지와 담당자가 무엇을 결정했는지를 함께 남깁니다.</p></div>
+    <div class="att rv"><h3>보이지 않는 사람을 잊지 않기</h3><p>데이터에 흔적을 남기지 않는 사람은 AI에게 보이지 않습니다. 숫자가 좋아질수록 놓친 사람을 먼저 묻겠습니다.</p></div>
+    <div class="att rv" style="border-bottom:1px solid var(--line)"><h3>줄어든 시간은 사람에게</h3><p>AI가 덜어 준 시간을 심층상담과 사례관리에 쓰도록 일하겠습니다.</p></div>
+    <blockquote class="rv">AI는 그물을 촘촘하게 만든다.<br>그물에 걸린 사람의 손을 잡는 일은 사람이 한다.</blockquote>
+  </div>
+</section>
+
+<!-- 6. 연락처 -->
+<section id="contact" style="padding-top:24px">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">05</span><span class="kick">연락처</span><span class="rule"></span></div>
+    <h2 class="rv">함께 이야기<br>나누고 싶습니다</h2>
+    <div class="rv">
+      <div class="row"><span>이름</span><span>김가천(가상)</span></div>
+      <div class="row"><span>소속</span><span>가천대학교 행정학과</span></div>
+      <div class="row"><span>이메일</span><span>gimkachen@naver.com(가상)</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">자료 출처: 보건복지부 · 대한민국 정책브리핑 · 복지로 · 한국보건사회연구원 공개 자료<br>사례는 가상이며 개인정보를 포함하지 않습니다.</div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+
+</body></html>
